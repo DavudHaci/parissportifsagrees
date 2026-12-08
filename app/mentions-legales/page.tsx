@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CONTACT_EMAIL, HOST, PUBLISHER } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
@@ -18,19 +19,35 @@ export default function MentionsLegalesPage() {
 
       <h2>Éditeur du site</h2>
       <p>
-        [NOM DE LA SOCIÉTÉ], [forme juridique] au capital de [MONTANT] €<br />
-        Siège social : [ADRESSE COMPLÈTE]<br />
-        RCS [VILLE] [NUMÉRO] – SIRET [NUMÉRO]<br />
-        N° TVA intracommunautaire : [NUMÉRO]<br />
-        E-mail : contact@parissportifsagrees.com – Téléphone : [NUMÉRO]<br />
-        Directeur de la publication : [NOM PRÉNOM]
+        {[
+          [PUBLISHER.name, PUBLISHER.legalForm, PUBLISHER.capital && `au capital de ${PUBLISHER.capital} €`]
+            .filter(Boolean)
+            .join(", "),
+          PUBLISHER.address && `Adresse : ${PUBLISHER.address}`,
+          PUBLISHER.registration && `Immatriculation : ${PUBLISHER.registration}`,
+          PUBLISHER.vatNumber && `N° TVA intracommunautaire : ${PUBLISHER.vatNumber}`,
+          `E-mail : ${CONTACT_EMAIL}`,
+          PUBLISHER.phone && `Téléphone : ${PUBLISHER.phone}`,
+          PUBLISHER.publicationDirector && `Directeur de la publication : ${PUBLISHER.publicationDirector}`,
+        ]
+          .filter(Boolean)
+          .map((line, i) => (
+            <span key={i}>
+              {line}
+              <br />
+            </span>
+          ))}
       </p>
 
       <h2>Hébergeur</h2>
       <p>
-        [NOM DE L'HÉBERGEUR]<br />
-        [ADRESSE DE L'HÉBERGEUR]<br />
-        [TÉLÉPHONE DE L'HÉBERGEUR]
+        {HOST.name}
+        <br />
+        {HOST.address}
+        <br />
+        <a href={HOST.website} target="_blank" rel="noopener">
+          {HOST.website.replace("https://", "")}
+        </a>
       </p>
 
       <h2>Activité</h2>

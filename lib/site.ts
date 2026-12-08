@@ -2,6 +2,28 @@ export const SITE_NAME = "Paris Sportifs Agréés";
 export const SITE_DOMAIN = "parissportifsagrees.com";
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${SITE_DOMAIN}`;
 export const CONTACT_EMAIL = `contact@${SITE_DOMAIN}`;
+
+// Éditeur du site (LCEN art. 6) : données réelles obligatoires. Un champ vide n'est pas affiché.
+export const PUBLISHER = {
+  /** Raison sociale, ou nom et prénom pour un entrepreneur individuel. */
+  name: "",
+  /** Ex. « SARL », « SAS », « Entrepreneur individuel ». */
+  legalForm: "",
+  /** Capital social en euros (sociétés uniquement). */
+  capital: "",
+  /** N° RCS / SIRET, ou numéro d'immatriculation dans le pays d'établissement. */
+  registration: "",
+  vatNumber: "",
+  address: "",
+  phone: "",
+  publicationDirector: "",
+};
+
+export const HOST = {
+  name: "Vercel Inc.",
+  address: "440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis",
+  website: "https://vercel.com",
+};
 export const GOOGLE_TAG_ID = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID ?? "";
 
 export const HELPLINE = "09 74 75 13 13";

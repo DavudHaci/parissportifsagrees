@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PUBLISHER } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "À propos",
@@ -19,9 +20,14 @@ export default function AProposPage() {
 
       <h2>Qui sommes-nous ?</h2>
       <p>
-        Le site est édité par <strong>[NOM DE LA SOCIÉTÉ]</strong>, [forme juridique] immatriculée sous le numéro
-        [SIREN/SIRET], dont le siège est situé [ADRESSE]. Les coordonnées complètes figurent dans les{" "}
-        <Link href="/mentions-legales">mentions légales</Link>.
+        {PUBLISHER.name && (
+          <>
+            Le site est édité par <strong>{PUBLISHER.name}</strong>
+            {PUBLISHER.legalForm && `, ${PUBLISHER.legalForm}`}
+            {PUBLISHER.address && `, établi au ${PUBLISHER.address}`}.{" "}
+          </>
+        )}
+        Les coordonnées complètes de l'éditeur figurent dans les <Link href="/mentions-legales">mentions légales</Link>.
       </p>
 
       <h2>Notre activité</h2>

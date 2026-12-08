@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, PUBLISHER } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -19,10 +19,18 @@ export default function ContactPage() {
       <div className="card" style={{ maxWidth: 640 }}>
         <p>
           <strong>E-mail :</strong> <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-          <br />
-          <strong>Adresse postale :</strong> [NOM DE LA SOCIÉTÉ], [ADRESSE COMPLÈTE]
-          <br />
-          <strong>Téléphone :</strong> [NUMÉRO]
+          {PUBLISHER.address && (
+            <>
+              <br />
+              <strong>Adresse postale :</strong> {[PUBLISHER.name, PUBLISHER.address].filter(Boolean).join(", ")}
+            </>
+          )}
+          {PUBLISHER.phone && (
+            <>
+              <br />
+              <strong>Téléphone :</strong> {PUBLISHER.phone}
+            </>
+          )}
         </p>
 
         <form action={`mailto:${CONTACT_EMAIL}`} method="post" encType="text/plain">

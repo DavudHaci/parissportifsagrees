@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { CONTACT_EMAIL, PUBLISHER } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Politique de confidentialité",
@@ -13,7 +15,10 @@ export default function ConfidentialitePage() {
       <p className="updated">Dernière mise à jour : 7 décembre 2026</p>
 
       <h2>Responsable du traitement</h2>
-      <p>[NOM DE LA SOCIÉTÉ], [ADRESSE COMPLÈTE], joignable à contact@parissportifsagrees.com.</p>
+      <p>
+        {[PUBLISHER.name || "L'éditeur du site", PUBLISHER.address].filter(Boolean).join(", ")}, joignable à{" "}
+        {CONTACT_EMAIL}. Voir les <Link href="/mentions-legales">mentions légales</Link>.
+      </p>
 
       <h2>Données collectées</h2>
       <ul>
