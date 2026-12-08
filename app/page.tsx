@@ -17,7 +17,7 @@ export default function HomePage() {
         conditions d&apos;utilisation de chaque site, de manière factuelle.
       </p>
       <p className="updated">
-        Dernière mise à jour : <time dateTime="2026-12-07">7 décembre 2026</time>
+        Dernière mise à jour : <time dateTime="2026-12-08">8 décembre 2026</time>
       </p>
 
       <div className="disclosure">

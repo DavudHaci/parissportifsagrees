@@ -3,77 +3,92 @@ export type Operator = {
   name: string;
   brandBg: string;
   brandFg: string;
-  licence: string;
+  /** Société titulaire de l'agrément, telle qu'inscrite sur la liste de l'ANJ. */
+  company: string;
+  /** Domaine agréé par l'ANJ (doit être en .fr). */
+  domain: string;
+  website: string;
+  /** Lien de tracking fourni par le programme d'affiliation ; laisser vide pour pointer vers le site officiel. */
+  affiliateUrl?: string;
   features: string[];
-  affiliateUrl: string;
 };
 
 // Le logo officiel se place dans public/img/logos/<slug>.svg ; à défaut, un logotype texte s'affiche.
-// Vérifier chaque agrément sur la liste officielle de l'ANJ avant publication.
+// Source : https://anj.fr/offre-de-jeu-et-marche/operateurs-agrees (vérifiée le 8 décembre 2026).
 export const OPERATORS: Operator[] = [
   {
     slug: "betclic",
     name: "Betclic",
     brandBg: "#e30613",
     brandFg: "#ffffff",
-    licence: "[à compléter]",
+    company: "Betclic Enterprises Limited",
+    domain: "betclic.fr",
+    website: "https://www.betclic.fr/",
     features: [
       "Large couverture football, tennis, basket",
-      "Paris en direct et retransmissions de certains matchs",
+      "Paris sportifs, paris hippiques et poker",
       "Limites de dépôt et de mise paramétrables",
     ],
-    affiliateUrl: "[LIEN-AFFILIE-BETCLIC]",
-  },
-  {
-    slug: "parionssport",
-    name: "Parions Sport En Ligne",
-    brandBg: "#0a3d91",
-    brandFg: "#ffffff",
-    licence: "[à compléter]",
-    features: [
-      "Opérateur du groupe FDJ United",
-      "Offre de paris sportifs en ligne et application mobile",
-      "Outils d'auto-limitation et d'auto-exclusion",
-    ],
-    affiliateUrl: "[LIEN-AFFILIE-PSEL]",
   },
   {
     slug: "pmu",
-    name: "PMU Sport",
+    name: "PMU",
     brandBg: "#00703c",
     brandFg: "#ffffff",
-    licence: "[à compléter]",
+    company: "Pari Mutuel Urbain",
+    domain: "pmu.fr",
+    website: "https://www.pmu.fr/",
     features: [
-      "Paris sportifs et, séparément, paris hippiques",
+      "Paris sportifs et paris hippiques",
       "Interface web et application mobile",
       "Historique de jeu consultable dans l'espace client",
     ],
-    affiliateUrl: "[LIEN-AFFILIE-PMU]",
   },
   {
     slug: "unibet",
     name: "Unibet",
     brandBg: "#147b45",
     brandFg: "#ffffff",
-    licence: "[à compléter]",
+    company: "FDJ Online Betting and Gaming France",
+    domain: "unibet.fr",
+    website: "https://www.unibet.fr/",
     features: [
-      "Nombreux sports et compétitions internationales",
-      "Paris en direct",
+      "Opérateur du groupe FDJ United",
+      "Paris sportifs, paris hippiques et poker",
       "Limites de dépôt, de mise et de temps de jeu",
     ],
-    affiliateUrl: "[LIEN-AFFILIE-UNIBET]",
   },
   {
     slug: "winamax",
     name: "Winamax",
     brandBg: "#111111",
     brandFg: "#ff2a2a",
-    licence: "[à compléter]",
+    company: "Winamax",
+    domain: "winamax.fr",
+    website: "https://www.winamax.fr/",
     features: [
-      "Paris sportifs et application mobile",
+      "Paris sportifs et poker",
       "Statistiques intégrées sur les rencontres",
       "Outils de modération du jeu dans l'espace client",
     ],
-    affiliateUrl: "[LIEN-AFFILIE-WINAMAX]",
   },
 ];
+
+export function operatorHref(operator: Operator): string {
+  return operator.affiliateUrl || operator.website;
+}
+
+// Google refuse les comparateurs dont un lien opérateur est inaccessible : un lien invalide doit casser le build.
+for (const op of OPERATORS) {
+  const href = operatorHref(op);
+  let url: URL;
+  try {
+    url = new URL(href);
+  } catch {
+    throw new Error(`Lien opérateur invalide pour ${op.name} : "${href}"`);
+  }
+  if (url.protocol !== "https:") throw new Error(`Le lien de ${op.name} doit être en https : "${href}"`);
+  if (!op.domain.endsWith(".fr") || !new URL(op.website).hostname.endsWith(op.domain)) {
+    throw new Error(`Le site officiel de ${op.name} doit être sur son domaine agréé ${op.domain}`);
+  }
+}
